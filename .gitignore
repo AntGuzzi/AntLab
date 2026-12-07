@@ -1,0 +1,16 @@
+# Local secrets and environment overrides
+.env
+*.env
+!.env.example
+
+# Runtime state, volumes, logs, and local data
+**/data/
+**/config/
+*.log
+*.bak
+*.tmp
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/

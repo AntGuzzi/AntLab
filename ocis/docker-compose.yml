@@ -3,28 +3,21 @@ services:
     image: owncloud/ocis:8.2.4
     container_name: ocis_server
     restart: unless-stopped
+    network_mode: host
     user: "1000:1000"
     entrypoint: ["/bin/sh"]
     command: ["-c", "ocis init || true; exec ocis server"]
-    ports:
-      - "127.0.0.1:9200:9200"
     environment:
       - OCIS_URL=https://${TAILNET_DOMAIN}
       - OCIS_INSECURE=true
-      - PROXY_HTTP_ADDR=0.0.0.0:9200
+      - PROXY_HTTP_ADDR=127.0.0.1:9200
       - OCIS_LOG_LEVEL=warn
     volumes:
       - /home/ant/stacks/ocis/config:/etc/ocis
       - /home/ant/stacks/ocis/data:/var/lib/ocis
-    networks:
-      - proxy_net
     healthcheck:
       test: ["CMD-SHELL", "wget --no-check-certificate -qO- https://127.0.0.1:9200/ >/dev/null 2>&1 || wget -qO- http://127.0.0.1:9200/ >/dev/null 2>&1 || exit 1"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 30s
-
-networks:
-  proxy_net:
-    external: true

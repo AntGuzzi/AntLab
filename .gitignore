@@ -5,6 +5,7 @@
 
 # Runtime state, volumes, logs, and local data
 **/data/
+**/workspace/
 **/config/
 *.log
 *.bak

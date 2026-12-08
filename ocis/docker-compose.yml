@@ -12,6 +12,7 @@ services:
       - OCIS_INSECURE=true
       - PROXY_HTTP_ADDR=127.0.0.1:9200
       - OCIS_LOG_LEVEL=warn
+      - PROXY_ENABLE_BASIC_AUTH=true
     volumes:
       - /home/ant/stacks/ocis/config:/etc/ocis
       - /home/ant/stacks/ocis/data:/var/lib/ocis
